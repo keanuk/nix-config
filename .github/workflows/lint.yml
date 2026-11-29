@@ -27,7 +27,7 @@ jobs:
         uses: DeterminateSystems/magic-nix-cache-action@v14
 
       - name: Check formatting
-        run: nix fmt -- --fail-on-change
+        run: nix fmt --accept-flake-config -- --fail-on-change
 
       - name: Run statix
         run: nix run nixpkgs#statix -- check .
@@ -36,4 +36,11 @@ jobs:
         run: nix run nixpkgs#deadnix -- --fail .
 
       - name: Evaluate flake
-        run: nix flake check --no-build --accept-flake-config
+        run: |
+          # Materialize hermes-agent's filtered source tree (hermes-python-source)
+          # into the Nix store before `nix flake check --no-build` runs in read-only
+          # mode: upstream hermes-agent passes `lib.cleanSourceWith` to uv2nix, which
+          # calls `builtins.readFile` on its store path and fails under `--read-only`
+          # when the path is not yet present in /nix/store.
+          nix eval --accept-flake-config '.#homeConfigurations."keanu@ursa".activationPackage.drvPath' > /dev/null
+          nix flake check --no-build --accept-flake-config

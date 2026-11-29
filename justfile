@@ -20,6 +20,7 @@ lint:
 # Validate flake evaluation and run checks
 check:
     @echo "Flake 󱄅 Checking"
+    nix eval '.#homeConfigurations."keanu@ursa".activationPackage.drvPath' > /dev/null
     nix flake check --no-build
 
 # Validate flake with full build check

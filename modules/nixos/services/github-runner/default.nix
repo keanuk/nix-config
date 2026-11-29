@@ -139,6 +139,7 @@
           };
 
           path = [
+            pkgs.bash
             pkgs.nix
             pkgs.cachix
             pkgs.git

@@ -130,7 +130,7 @@ Roles that *don't* auto-opt-in (host imports them explicitly): the desktop envir
 
 ### Stable vs Unstable
 - Most hosts use `nixpkgs` (unstable) and `home-manager`.
-- VPS hosts (and ursa) use `nixpkgs-stable` (26.05) and `home-manager-stable` for reliability.
+- VPS hosts (and ursa) use `nixpkgs-stable` (26.11) and `home-manager-stable` for reliability.
 - Both `pkgs.unstable.*` and `pkgs.stable.*` are exposed via overlays for cross-channel access.
 
 ### Secrets Management
