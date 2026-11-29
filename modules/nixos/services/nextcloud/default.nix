@@ -8,16 +8,9 @@ in
     {
       pkgs,
       lib,
-      config,
       ...
     }:
     {
-      sops.secrets.nextcloud-admin-pass = {
-        owner = "nextcloud";
-        group = "nextcloud";
-        mode = "0400";
-      };
-
       services.nextcloud = {
         enable = true;
         configureRedis = true;
@@ -30,7 +23,6 @@ in
         database.createLocally = true;
         config = {
           dbtype = "pgsql";
-          adminpassFile = config.sops.secrets.nextcloud-admin-pass.path;
         };
         settings = {
           trusted_domains = lib.mkDefault [

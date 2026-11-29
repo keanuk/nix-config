@@ -31,7 +31,7 @@
       }
     );
     default = { };
-    description = "NixOS configurations using the stable (26.05) nixpkgs channel (VPS hosts and ursa).";
+    description = "NixOS configurations using the stable (26.11) nixpkgs channel (VPS hosts and ursa).";
   };
 
   config.flake.nixosConfigurations = lib.mapAttrs (

@@ -47,7 +47,7 @@ modules/
 │   ├── users/                       # keanu, kimmy
 │   ├── virtualization.nix           # podman + oci-containers
 │   └── fixes/                       # workaround roles: ath11k, fwupd-signed-efi,
-│                                    #   network-manager-wait-online, nixarr-autobrr-dasel-v3,
+│                                    #   network-manager-wait-online, nixarr-autobrr-secretfile,
 │                                    #   nixarr-py-jellyfin-hash, rtw88,
 │                                    #   transmission-apparmor-lock
 ├── darwin/                          # flake.modules.darwin.<role>
