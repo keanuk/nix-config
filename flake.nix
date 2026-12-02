@@ -59,10 +59,8 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # Temporarily tracks master (currently 26.11) until upstream cuts the
-    # release-26.11 branch; release-26.05 fails to build fish 4.9+ completions.
     home-manager-stable = {
-      url = "github:nix-community/home-manager";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs-stable";
     };
 

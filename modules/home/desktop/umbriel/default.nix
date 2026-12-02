@@ -35,8 +35,9 @@
       programs.umbriel = {
         enable = true;
         settings = {
-          # outputs.toml holds per-host monitor settings; noctalia.toml is
-          # written by noctalia's theme templates when present.
+          # outputs.toml is left unmanaged for runtime monitor overrides
+          # (declarative per-host defaults live in programs.umbriel.settings.output);
+          # noctalia.toml is written by noctalia's theme templates when present.
           include.optional.files = [
             "outputs.toml"
             "noctalia.toml"
