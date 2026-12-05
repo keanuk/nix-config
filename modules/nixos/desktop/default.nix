@@ -1,11 +1,13 @@
 _: {
   flake.modules.nixos.desktop =
-    { pkgs, ... }:
+    { lib, pkgs, ... }:
     {
       services = {
         # Desktop services
         accounts-daemon.enable = true;
         avahi.enable = true;
+        # Let Avahi own mDNS instead of competing with systemd-resolved on UDP 5353.
+        resolved.settings.Resolve.MulticastDNS = lib.mkDefault false;
         dbus.enable = true;
         devmon.enable = true;
         flatpak.enable = true;

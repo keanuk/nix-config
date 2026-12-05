@@ -27,6 +27,7 @@
         "space_cache=v2"
       ];
       "/swap".options = [ "noatime" ];
+      "/boot".options = [ "umask=0077" ];
     };
   };
 }

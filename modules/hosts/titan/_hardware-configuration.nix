@@ -28,7 +28,8 @@
         "cryptroot2".device = "/dev/disk/by-uuid/ea72ef0b-520a-436e-b9b4-0f7484325ad1";
       };
     };
-    kernelModules = [ "kvm-amd" ];
+    # SVM is disabled in BIOS; kvm-amd autoloads via CPU modalias if enabled.
+    kernelModules = [ ];
     extraModulePackages = [ ];
   };
 

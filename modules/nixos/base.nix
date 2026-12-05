@@ -18,10 +18,14 @@
         inputs.nur.modules.nixos.default
       ];
 
-      boot = {
-        loader.efi.canTouchEfiVariables = lib.mkDefault true;
-        kernelModules = [ "iptable_raw" ];
-      };
+      boot.loader.efi.canTouchEfiVariables = lib.mkDefault true;
+
+      # OpenSSH 10.6+ defaults to `IPQoS ef cs0` (DSCP Expedited Forwarding),
+      # which some routers/ISPs drop, causing SSH and git push/pull to time out.
+      programs.ssh.extraConfig = ''
+        Host *
+          IPQoS cs0
+      '';
 
       users.defaultUserShell = pkgs.fish;
 
