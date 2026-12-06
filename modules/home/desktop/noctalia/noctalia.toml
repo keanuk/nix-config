@@ -26,6 +26,7 @@ order = [ "default" ]
         "privacy",
         "tray",
         "wallhaven",
+        "current",
         "clipboard",
         "input_volume",
         "output_volume",
@@ -101,11 +102,13 @@ radius_top_left = 16
 radius_top_right = 16
 reserve_space = false
 shadow = true
+show_dots = true
 show_instance_count = true
 show_running = true
 smart_auto_hide = true
 
 [idle]
+behavior_order = [ "lock", "screen-off", "suspend" ]
 pre_action_fade_seconds = 20
 
     [idle.behavior.lock]
@@ -145,7 +148,7 @@ wallpaper = ""
 [lockscreen_widgets]
 enabled = false
 schema_version = 2
-widget_order = [ "lockscreen-login-box@eDP-1" ]
+widget_order = [ "lockscreen-login-box@DP-1", "lockscreen-login-box@DP-2" ]
 
     [lockscreen_widgets.grid]
     cell_size = 16
@@ -263,6 +266,8 @@ shared_gl_context = true
 show_location = true
 telemetry_enabled = true
 time_format = "{:%H:%M}"
+umbriel_audio_provider_enabled = true
+umbriel_overview_close_on_launch_enabled = true
 umbriel_overview_type_to_launch_enabled = true
 
     [shell.animation]
@@ -340,6 +345,7 @@ wallpaper_scheme = "vibrant"
         "hyprland",
         "kcolorscheme",
         "kitty",
+        "luciole",
         "niri",
         "qt",
         "scroll",
@@ -350,6 +356,7 @@ wallpaper_scheme = "vibrant"
         "antigravity",
         "claude-code",
         "codex",
+        "hermes",
         "opencode",
         "pi-agent",
         "pear-desktop",
@@ -363,6 +370,7 @@ wallpaper_scheme = "vibrant"
         "blender",
         "darktable",
         "gimp",
+        "gnome-text-editor",
         "inkscape",
         "libreoffice",
         "micro",
@@ -377,18 +385,18 @@ wallpaper_scheme = "vibrant"
         "fastfetch",
         "obs",
         "thunderbird",
-        "zellij",
         "cosmic",
-        "gruvbox-plus-icons",
         "hyprtoolkit",
         "papirus-icons",
         "bat",
+        "eza",
         "fzf",
         "konsole",
         "lazygit",
         "starship",
         "tmux",
-        "yazi"
+        "yazi",
+        "zellij"
     ]
 
 [wallpaper]
