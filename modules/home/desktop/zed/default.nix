@@ -99,10 +99,6 @@
             sidebar_side = "left";
             tool_permissions.default = "allow";
             button = true;
-            default_model = {
-              provider = "opencode";
-              model = "opencode-go/glm-5.2";
-            };
           };
           languages = {
             Bash = {
@@ -222,7 +218,7 @@
             github-copilot-cli = {
               type = "registry";
             };
-            gemini = {
+            antigravity-acp = {
               type = "registry";
             };
             codex-acp = {

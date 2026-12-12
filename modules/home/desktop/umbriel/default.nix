@@ -170,6 +170,8 @@
           };
 
           keybinds = {
+            "Mod" = "overview-toggle";
+
             # Applications and session
             "Mod+Return" = {
               action = "spawn alacritty";
