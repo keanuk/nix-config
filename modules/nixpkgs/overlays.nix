@@ -5,12 +5,19 @@
   ...
 }:
 {
-  options.nixpkgs.baseOverlays = lib.mkOption {
-    type = lib.types.listOf lib.types.raw;
-    description = ''
-      Shared overlay list applied to every nixpkgs instantiation (NixOS,
-      nix-darwin, and standalone home-manager) so call sites cannot drift apart.
-    '';
+  options.nixpkgs = {
+    baseConfig = lib.mkOption {
+      type = lib.types.attrs;
+      description = "Shared nixpkgs configuration applied to every nixpkgs instantiation.";
+    };
+
+    baseOverlays = lib.mkOption {
+      type = lib.types.listOf lib.types.raw;
+      description = ''
+        Shared overlay list applied to every nixpkgs instantiation (NixOS,
+        nix-darwin, and standalone home-manager) so call sites cannot drift apart.
+      '';
+    };
   };
 
   config = {
@@ -20,9 +27,7 @@
       unstable-packages = final: _prev: {
         unstable = import inputs.nixpkgs {
           inherit (final.stdenv.hostPlatform) system;
-          config = {
-            allowUnfree = true;
-            allowImportFromDerivation = true;
+          config = config.nixpkgs.baseConfig // {
             permittedInsecurePackages = final.config.permittedInsecurePackages or [ ];
           };
         };
@@ -31,9 +36,7 @@
       stable-packages = final: _prev: {
         stable = import inputs.nixpkgs-stable {
           inherit (final.stdenv.hostPlatform) system;
-          config = {
-            allowUnfree = true;
-            allowImportFromDerivation = true;
+          config = config.nixpkgs.baseConfig // {
             permittedInsecurePackages = final.config.permittedInsecurePackages or [ ];
           };
         };
@@ -46,15 +49,22 @@
     # referenced on ursa) so both nixosConfigurations.ursa (useGlobalPkgs = true)
     # and standalone homeConfigurations."keanu@ursa" receive it cleanly.
     # Inactive DE overlays (e.g. hyprland) live in their own role modules.
-    nixpkgs.baseOverlays =
-      with config.flake.overlays;
-      [
-        unstable-packages
-        stable-packages
-        additions
-      ]
-      ++ [
-        inputs.hermes-agent.overlays.default
-      ];
+    nixpkgs = {
+      baseConfig = {
+        allowUnfree = true;
+        allowImportFromDerivation = true;
+      };
+
+      baseOverlays =
+        with config.flake.overlays;
+        [
+          unstable-packages
+          stable-packages
+          additions
+        ]
+        ++ [
+          inputs.hermes-agent.overlays.default
+        ];
+    };
   };
 }

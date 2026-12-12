@@ -17,7 +17,7 @@ let
     };
   };
 
-  inherit (config.nixpkgs) baseOverlays;
+  inherit (config.nixpkgs) baseConfig baseOverlays;
 
   mkHostHomes =
     hostConfigs: osFlakeOutputs:
@@ -38,10 +38,7 @@ let
       pkgs = import nixpkgsInput {
         inherit (cfg) system;
         overlays = baseOverlays;
-        config = {
-          allowUnfree = true;
-          allowImportFromDerivation = true;
-        };
+        config = baseConfig;
       };
     in
     hmInput.lib.homeManagerConfiguration {
@@ -60,7 +57,7 @@ in
     homeManager-stable = lib.mkOption {
       type = lib.types.lazyAttrsOf homeConfigSubmodule;
       default = { };
-      description = "Standalone home-manager configurations using the stable (26.05) channel.";
+      description = "Standalone home-manager configurations using the stable channel.";
     };
   };
 

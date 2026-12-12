@@ -3,7 +3,7 @@ let
   sharedHmSettings = {
     useUserPackages = true;
     useGlobalPkgs = true;
-    backupCommand = "rm -rf \"$1.backup\" && mv \"$1\" \"$1.backup\"";
+    backupCommand = "mv \"$1\" \"$1.backup.$(date +%Y%m%d-%H%M%S).$$\"";
     extraSpecialArgs = { inherit inputs; };
   };
 in
@@ -18,6 +18,7 @@ in
       home-manager-stable = {
         imports = [ inputs.home-manager-stable.nixosModules.home-manager ];
         home-manager = sharedHmSettings;
+        nix.registry.home-manager.flake = inputs.home-manager-stable;
       };
     };
 

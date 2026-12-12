@@ -32,7 +32,6 @@ _: {
           alsa.enable = true;
           alsa.support32Bit = true;
           pulse.enable = true;
-          jack.enable = true;
         };
         printing.enable = true;
         power-profiles-daemon.enable = true;
@@ -65,6 +64,8 @@ _: {
       };
 
       environment = {
+        # Launch JACK clients through pw-jack instead of modifying LD_LIBRARY_PATH globally.
+        systemPackages = [ pkgs.pipewire.jack ];
         sessionVariables = {
           NIXOS_OZONE_WL = "1";
         };

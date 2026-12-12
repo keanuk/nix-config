@@ -2,7 +2,7 @@
 {
   # Inline configuration that lives at the heart of the `base` role.
   # Everything else (sops, nix-settings, system-packages, tailscale,
-  # apparmor, fuse, nh, nix-ld, virtualization) opts itself in from its own
+  # apparmor, fuse, nh, nix-ld) opts itself in from its own
   # file, so this module only contains the bits that don't have a natural
   # home of their own.
   flake.modules.nixos.base =

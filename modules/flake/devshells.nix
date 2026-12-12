@@ -16,7 +16,7 @@
                 let
                   pwd = builtins.getEnv "PWD";
                 in
-                if pwd != "" then pwd else toString ./.;
+                if pwd != "" then pwd else toString ../../.;
             }
           ];
         };

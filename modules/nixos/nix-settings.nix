@@ -1,7 +1,7 @@
 { config, inputs, ... }:
 let
   cacheSubstituter = "https://${config.domains.services.cache.subdomain}.${config.domains.primary}";
-  inherit (config.nixpkgs) baseOverlays;
+  inherit (config.nixpkgs) baseConfig baseOverlays;
 in
 {
   flake.modules.nixos.nix-settings =
@@ -12,7 +12,7 @@ in
         daemonIOSchedClass = "idle";
         registry = {
           my.flake = inputs.self;
-          home-manager.flake = inputs.home-manager;
+          home-manager.flake = lib.mkDefault inputs.home-manager;
           darwin.flake = inputs.darwin;
         };
         settings = {
@@ -61,10 +61,7 @@ in
 
       nixpkgs = {
         overlays = baseOverlays;
-        config = {
-          allowUnfree = true;
-          allowImportFromDerivation = true;
-        };
+        config = baseConfig;
       };
     };
 

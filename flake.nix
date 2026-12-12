@@ -12,7 +12,6 @@
       "https://nix-community.cachix.org"
       "https://noctalia.cachix.org"
       "https://umbriel.cachix.org"
-      "https://niri.cachix.org"
       "https://hyprland.cachix.org"
     ];
     extra-trusted-public-keys = [
@@ -20,7 +19,6 @@
       "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
       "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
       "umbriel.cachix.org-1:JfNq/2yg2S6D6z4Z2dVSZrZlDPQTKtexB6GAVLD98nw="
-      "niri.cachix.org-1:Wv0OmO7PsuocRKzfDoJ3mulSl7Z6oezYhGhR+3W2964="
       "hyprland.cachix.org-1:a7pgxzMz7+chwVL3/pzj6jIBMioiJM7ypFP8PwtkuGc="
     ];
     allow-import-from-derivation = "true";
@@ -148,10 +146,6 @@
       url = "github:BirdeeHub/nix-wrapper-modules";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
-    # Deliberately not following nixpkgs: builds cached on niri.cachix.org are
-    # produced against upstream's own nixpkgs pin.
-    niri-wm.url = "github:niri-wm/niri";
 
     # Deliberately not following nixpkgs: builds cached on hyprland.cachix.org
     # are produced against upstream's own nixpkgs pin.

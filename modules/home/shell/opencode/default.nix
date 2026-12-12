@@ -41,7 +41,12 @@
                     };
                     github =
                       lib.mkIf
-                        (pkgs.stdenv.hostPlatform.isLinux || lib.hasAttrByPath [ "sops" "secrets" "github-token" ] config)
+                        (
+                          config.home.username == "keanu"
+                          && (
+                            pkgs.stdenv.hostPlatform.isLinux || lib.hasAttrByPath [ "sops" "secrets" "github-token" ] config
+                          )
+                        )
                         {
                           type = "local";
                           enabled = true;

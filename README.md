@@ -10,8 +10,8 @@ Personal NixOS and nix-darwin configuration files using Nix flakes. This reposit
 |--------|-------------|--------------|------|-------|
 | **beehive** | Beelink SER9 Pro | x86_64 | Desktop | Niri / Noctalia desktop |
 | **earth** | Intel NUC 10 i7 | x86_64 | Mini PC | Compact desktop |
-| **hyperion** | HP EliteBook 845 G8 | x86_64 | Laptop | Desktop with Pantheon DE |
-| **luna** | Lenovo ThinkPad X1 (13th Gen) | x86_64 | Laptop | GNOME desktop, cellular (Quectel RM520N-GL), OLED display |
+| **hyperion** | HP EliteBook 845 G8 | x86_64 | Laptop | Niri / Noctalia desktop |
+| **luna** | Lenovo ThinkPad X1 (13th Gen) | x86_64 | Laptop | Niri / Noctalia, cellular (Quectel RM520N-GL), OLED display |
 | **miranda** | HP EliteBook 1030 G2 | x86_64 | Laptop | Portable workstation |
 | **phoebe** | ThinkPad P14s AMD Gen 5 | x86_64 | Laptop | Development machine |
 | **tethys** | Zotac ZBox | x86_64 | Mini PC | Compact desktop |
@@ -58,10 +58,10 @@ Personal NixOS and nix-darwin configuration files using Nix flakes. This reposit
 - **Lanzaboote** - Secure Boot for NixOS
 
 ### Media & Entertainment
-- **Jellyfin** - Media server (earth)
-- **Plex** - Media server (earth)
-- **Sonarr/Radarr/Lidarr** - Media automation (earth)
-- **Prowlarr** - Indexer management (earth)
+- **Jellyfin** - Media server (ursa)
+- **Plex** - Media server (ursa)
+- **Sonarr/Radarr/Lidarr** - Media automation (ursa)
+- **Prowlarr** - Indexer management (ursa)
 
 ## 🚀 Getting Started
 
@@ -85,7 +85,7 @@ Personal NixOS and nix-darwin configuration files using Nix flakes. This reposit
 
 1. **Clone the repository**:
    ```bash
-   git clone https://github.com/keanu/nix-config ~/.config/nix-config
+   git clone https://github.com/keanuk/nix-config ~/.config/nix-config
    cd ~/.config/nix-config
    ```
 
@@ -140,6 +140,8 @@ darwin-rebuild switch --flake .#hostname
 home-manager switch --flake .#username@hostname
 ```
 
+For the VPS hosts (`bucaccio`, `emilyvansant`, and `love-alaya`), use `just deploy <hostname>` instead of running `nixos-rebuild` locally.
+
 ## 📁 Repository Structure
 
 ```
@@ -150,24 +152,23 @@ home-manager switch --flake .#username@hostname
 ├── lib/{cosmic,wallpapers}/        # Static assets (catppuccin theme submodule + wallpaper images)
 ├── secrets/                        # Encrypted secrets (SOPS)
 └── modules/
-    ├── flake/                      # flake-parts wiring (systems, formatter, devshells, packages, hydra, nixConfig)
+    ├── flake/                      # flake-parts wiring (systems, formatter, devshells, packages, hydra)
     ├── meta/domains.nix            # options.domains — primary domain, services, ports
     ├── configurations/             # option trees → flake.{nixos,darwin,home}Configurations + deploy.nodes
     │   ├── nixos.nix               # configurations.nixos.<host>           (unstable)
-    │   ├── nixos-stable.nix        # configurations.nixos-stable.<host>    (VPS, stable 25.11)
+    │   ├── nixos-stable.nix        # configurations.nixos-stable.<host>    (VPS + ursa, stable 26.11)
     │   ├── darwin.nix
     │   ├── home-manager.nix        # both unstable + stable
     │   └── deploy-rs.nix
-    ├── nixpkgs/                    # overlays, custom packages, fix overlays
+    ├── nixpkgs/                    # shared nixpkgs policy, overlays, custom packages
     ├── secrets/                    # sops-nix wiring (NixOS + home-manager)
     ├── nixos/                      # flake.modules.nixos.<role> — base, pc, laptop, server, vps, wsl, amd, …
-    │   ├── desktop/<de>/           # cosmic, gnome, pantheon, plasma, hyprland (one DE per directory)
+    │   ├── desktop/                # desktop role + Niri, Umbriel, Noctalia, and optional DE roles
     │   ├── programs/<name>/        # fuse, nh, nix-ld, evolution, gamescope, steam
-    │   ├── services/<name>/        # the 43 services (cloudflared, jellyfin, ollama, …)
-    │   ├── users/                  # user-keanu, user-kimmy
-    │   └── fixes/                  # opt-in fix-* roles
+    │   ├── services/<name>/        # one directory per service (cloudflared, jellyfin, ollama, …)
+    │   ├── users/                  # keanu, kimmy
+    │   └── fixes/                  # opt-in, unprefixed workaround roles
     ├── darwin/                     # flake.modules.darwin.<role>
-    │   ├── services/<svc>/
     │   └── users/
     ├── home/                       # flake.modules.homeManager.<role>
     │   ├── shell/<tool>/           # fish, starship, atuin, git, neovim, …
@@ -175,8 +176,8 @@ home-manager switch --flake .#username@hostname
     │   ├── dev/<lang>/             # rust, python, go, nix, …
     │   └── services/hermes/
     └── hosts/<host>/               # per-host composition
-        ├── default.nix             # composes roles via with config.flake.modules.nixos / darwin
-        ├── home.nix                # writes home-manager.users.<u> + standalone homeConfigurations
+        ├── default.nix             # composes roles via config.flake.modules.nixos / darwin
+        ├── home.nix                # homeUsers auto-wires integrated + standalone Home Manager
         ├── _hardware-configuration.nix
         └── _disko-configuration.nix
 ```
@@ -187,9 +188,9 @@ This configuration uses the **dendritic pattern** with [flake-parts](https://fla
 
 **How it works:**
 
-1. **Each feature is a module that contributes to a role.** A service file under `modules/nixos/services/<svc>/default.nix` writes:
+1. **Each feature is a module that contributes to an unprefixed role.** A service file under `modules/nixos/services/<svc>/default.nix` writes:
    ```nix
-   { flake.modules.nixos.svc-<svc> = { ... NixOS config ... }; }
+   { flake.modules.nixos.<svc> = { ... NixOS config ... }; }
    ```
    Multiple files writing to the same role merge into one deferredModule.
 
@@ -198,7 +199,7 @@ This configuration uses the **dendritic pattern** with [flake-parts](https://fla
    { config, ... }: {
      configurations.nixos.<host>.module = {
        imports = with config.flake.modules.nixos; [
-         base laptop desktop cosmic svc-btrfs user-keanu home-manager
+         base laptop desktop niri umbriel noctalia btrfs keanu home-manager
        ];
        networking.hostName = "<host>";
        system.stateVersion = "...";
@@ -206,7 +207,7 @@ This configuration uses the **dendritic pattern** with [flake-parts](https://fla
    }
    ```
 
-3. **No more `specialArgs` plumbing.** Cross-cutting values like `domains` live as top-level options (`options.domains`) and are read at flake-parts scope, then captured into deferredModules via closure.
+3. **Shared data avoids extra `specialArgs` plumbing.** Cross-cutting values like `domains` live as top-level options (`options.domains`) and are read at flake-parts scope, then captured into deferredModules via closure.
 
 4. **Consistent across platforms.** `flake.modules.nixos.<role>`, `flake.modules.darwin.<role>`, and `flake.modules.homeManager.<role>` use the same pattern.
 
@@ -261,12 +262,16 @@ sudo nix-collect-garbage -d  # On NixOS
 
 ### Debugging
 ```bash
-# Check configuration syntax (skip building closures)
+# Validate the flake (skip building closures)
+just check
+
+# Or run the equivalent checks manually
+nix eval --raw '.#homeConfigurations."keanu@ursa".activationPackage.drvPath' > /dev/null
 nix flake check --no-build
 
 # Spot-check one host evaluates
 nix eval --raw .#nixosConfigurations.<host>.config.system.build.toplevel.drvPath
-nix eval --raw .#homeConfigurations.\"<user>@<host>\".activationPackage.drvPath
+nix eval --raw '.#homeConfigurations."<user>@<host>".activationPackage.drvPath'
 
 # Build without switching
 just build-host  # or just build-home
@@ -280,7 +285,7 @@ nix log /nix/store/...
 - **Multi-architecture support** (x86_64, aarch64)
 - **Cross-platform** (NixOS, macOS)
 - **Declarative secrets** management with SOPS
-- **Automated media server** setup (earth)
+- **Automated media server** setup (ursa)
 - **Consistent development environment** across all machines
 - **Secure Boot** support where applicable
 - **Ephemeral root** filesystem with impermanence

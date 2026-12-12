@@ -19,12 +19,12 @@ modules/
 │   └── domains.nix                  # options.domains — primary domain, services, ports
 ├── configurations/                  # option trees → flake.{nixos,darwin,home}Configurations
 │   ├── nixos.nix                    # configurations.nixos.<host>          (unstable)
-│   ├── nixos-stable.nix             # configurations.nixos-stable.<host>   (VPS + ursa, stable 26.05)
+│   ├── nixos-stable.nix             # configurations.nixos-stable.<host>   (VPS + ursa, stable 26.11)
 │   ├── darwin.nix                   # configurations.darwin.<host>
 │   ├── home-manager.nix             # configurations.homeManager + homeManager-stable
 │   └── deploy-rs.nix                # derives flake.deploy.nodes from isVps=true entries
 ├── nixpkgs/
-│   ├── overlays.nix                 # flake.overlays = { additions, unstable-packages, stable-packages, default } + options.nixpkgs.baseOverlays
+│   ├── overlays.nix                 # flake.overlays + options.nixpkgs.{baseConfig,baseOverlays}
 │   └── _pkgs.nix                    # custom package definitions (referenced by additions overlay)
 ├── secrets/
 │   ├── nixos.nix                    # flake.modules.nixos.sops
@@ -38,12 +38,12 @@ modules/
 │   ├── lanzaboote.nix, systemd-boot.nix
 │   ├── fs.nix, swapfile.nix, preservation.nix
 │   ├── ephemeral-bcachefs.nix, ephemeral-luks-btrfs.nix
-│   ├── home-manager.nix             # HM-as-NixOS-module (unstable + stable variants)
+│   ├── home-manager.nix             # HM-as-NixOS/Darwin-module (unstable + stable variants)
 │   ├── desktop/                     # desktop role (default.nix, fonts, packages) + active DE roles
 │   │                                #   (niri, umbriel, noctalia) + inactive DEs kept for later (cosmic, gnome,
 │   │                                #   pantheon, plasma, hyprland)
 │   ├── programs/                    # prog roles: fuse, nh, nix-ld, evolution, gamescope, steam
-│   ├── services/                    # one directory per service (46 total), each with default.nix
+│   ├── services/                    # one directory per service, each with default.nix
 │   ├── users/                       # keanu, kimmy
 │   ├── virtualization.nix           # podman + oci-containers
 │   └── fixes/                       # workaround roles: ath11k, fwupd-signed-efi,
@@ -53,10 +53,7 @@ modules/
 ├── darwin/                          # flake.modules.darwin.<role>
 │   ├── base.nix, packages.nix
 │   ├── homebrew.nix
-│   ├── desktop-fonts.nix
-│   ├── home-manager.nix             # HM-as-darwin-module
-│   ├── users/keanu.nix
-│   └── fixes.nix
+│   └── users/keanu.nix
 ├── home/                            # flake.modules.homeManager.<role>
 │   ├── base.nix                     # base role (shell opts into it from its own file)
 │   ├── home-manager-self.nix        # autoUpgrade (standalone HM only; not used on NixOS-managed HM hosts)
@@ -141,11 +138,11 @@ Roles that *don't* auto-opt-in (host imports them explicitly): the desktop envir
 - Default sops file is resolved via `_module.args.rootPath` set in `flake.nix`.
 
 ### Centralized Domain Config
-- `modules/meta/domains.nix` defines `options.domains` — primary domain, auth domain, email, and 20 service entries (subdomain, ports, requiresAuth, etc.).
+- `modules/meta/domains.nix` defines `options.domains` — primary domain, auth domain, email, and service entries (subdomain, ports, requiresAuth, etc.).
 - Service modules read `config.domains` at flake-parts scope and capture values via closure into the inner deferredModule (avoids specialArgs threading).
 
 ### Overlays
-- `modules/nixpkgs/overlays.nix` defines `flake.overlays = { additions; unstable-packages; stable-packages; default; }` and `options.nixpkgs.baseOverlays` — the shared overlay set applied by every nixpkgs instantiation: `modules/nixos/nix-settings.nix` (NixOS), `modules/darwin/base.nix` (darwin), and `modules/configurations/home-manager.nix` (standalone HM). Reference `config.nixpkgs.baseOverlays` instead of re-listing overlays.
+- `modules/nixpkgs/overlays.nix` defines `flake.overlays = { additions; unstable-packages; stable-packages; default; }`, `options.nixpkgs.baseConfig`, and `options.nixpkgs.baseOverlays` — the shared nixpkgs policy and overlay set applied by every nixpkgs instantiation: `modules/nixos/nix-settings.nix` (NixOS), `modules/darwin/base.nix` (darwin), and `modules/configurations/home-manager.nix` (standalone HM). Reference `config.nixpkgs.baseConfig` and `config.nixpkgs.baseOverlays` instead of duplicating them.
 - Custom packages live in `modules/nixpkgs/_pkgs.nix`.
 
 ### Ollama Model Tiers
@@ -219,5 +216,5 @@ All three are available via `nix develop --impure` (devenv's flakes integration 
 ### Testing Changes
 - `nix flake check --no-build` — validate flake evaluation.
 - `nix eval --raw .#nixosConfigurations.<host>.config.system.build.toplevel.drvPath` — spot-check a host evaluates.
-- `nix eval --raw .#homeConfigurations."<user>@<host>".activationPackage.drvPath` — spot-check a HM config evaluates.
+- `nix eval --raw '.#homeConfigurations."<user>@<host>".activationPackage.drvPath'` — spot-check a HM config evaluates.
 - New files must be `git add`ed before Nix can see them (flakes only see tracked files).

@@ -82,7 +82,7 @@
     4003
   ];
 
-  sops.secrets.samba-password = { };
+  sops.secrets.samba-password.restartUnits = [ "samba-setup.service" ];
 
   systemd.services.samba-setup = {
     description = "Samba user setup";
@@ -95,7 +95,6 @@
       "local-fs.target"
     ];
     wantedBy = [ "multi-user.target" ];
-    restartTriggers = [ config.sops.secrets.samba-password.path ];
     serviceConfig = {
       Type = "oneshot";
       RemainAfterExit = true;

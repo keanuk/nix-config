@@ -69,21 +69,29 @@
             TELEGRAM_TOKEN=""
             OPENAI_KEY=""
             ${lib.optionalString (cfg.telegramTokenFile != null) ''
-              if [ -f "${toString cfg.telegramTokenFile}" ]; then
-                TELEGRAM_TOKEN="$(cat "${toString cfg.telegramTokenFile}" | tr -d "\n")"
+              if [ ! -r "${toString cfg.telegramTokenFile}" ] || [ ! -s "${toString cfg.telegramTokenFile}" ]; then
+                echo "Missing, empty, or unreadable Telegram token: ${toString cfg.telegramTokenFile}" >&2
+                exit 1
               fi
+              TELEGRAM_TOKEN="$(tr -d "\n" < "${toString cfg.telegramTokenFile}")"
             ''}
             ${lib.optionalString (cfg.openaiApiKeyFile != null) ''
-              if [ -f "${toString cfg.openaiApiKeyFile}" ]; then
-                OPENAI_KEY="$(cat "${toString cfg.openaiApiKeyFile}" | tr -d "\n")"
+              if [ ! -r "${toString cfg.openaiApiKeyFile}" ] || [ ! -s "${toString cfg.openaiApiKeyFile}" ]; then
+                echo "Missing, empty, or unreadable OpenAI API key: ${toString cfg.openaiApiKeyFile}" >&2
+                exit 1
               fi
+              OPENAI_KEY="$(tr -d "\n" < "${toString cfg.openaiApiKeyFile}")"
             ''}
             run mkdir -p "$(dirname "${secretsEnv}")"
             if [[ ! -v DRY_RUN ]]; then
-              printf 'TELEGRAM_BOT_TOKEN=%s\nOPENAI_API_KEY=%s\n' \
-                "$TELEGRAM_TOKEN" "$OPENAI_KEY" \
-                > "${secretsEnv}"
-              run chmod 600 "${secretsEnv}"
+              (
+                umask 077
+                tmp="$(mktemp "${secretsEnv}.XXXXXX")"
+                printf 'TELEGRAM_BOT_TOKEN=%s\nOPENAI_API_KEY=%s\n' \
+                  "$TELEGRAM_TOKEN" "$OPENAI_KEY" \
+                  > "$tmp"
+                mv "$tmp" "${secretsEnv}"
+              )
             fi
           '';
         };

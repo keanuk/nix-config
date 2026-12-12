@@ -6,15 +6,15 @@ This directory contains the CI/CD workflows for this NixOS configuration reposit
 
 ### Linting and Formatting
 
-- **`lint.yml`** - Runs `statix` to check for Nix anti-patterns and style issues
-- **`deadnix-check.yml`** - Checks for unused Nix code with `deadnix`
-- **`format-check.yml`** - Verifies Nix code formatting with `nix fmt`
+- **`lint.yml`** - Runs formatting, `statix`, `deadnix`, and flake evaluation checks
+- **`deadnix-check.yml`** - Runs a standalone unused-code check with `deadnix`
+- **`format-check.yml`** - Runs a standalone formatting check with `nix fmt`
 
 ### Build and Evaluation
 
 - **`build-check.yml`** - Evaluates all NixOS and Darwin configurations to ensure they are valid
   - **Note:** Only evaluates configurations, does not build them (see limitations below)
-- **`build-and-cache.yml`** - Builds all x86_64-linux NixOS and Home configurations on the self-hosted beehive runner and pushes closures to Cachix
+- **`build-and-cache.yml`** - Builds all x86_64-linux NixOS and Home configurations on the self-hosted ursa runner and pushes closures to Cachix
 
 ### Maintenance
 
@@ -42,9 +42,9 @@ This exceeds GitHub Actions' available disk space, causing builds to fail with "
 
 1. **Evaluation Only** - The `build-check.yml` workflow evaluates configurations to ensure they are syntactically correct and all references resolve properly, without actually building anything.
 
-2. **Package Caching Only** - Packages from `packages.x86_64-linux` are built and pushed to Cachix by the self-hosted `build-and-cache.yml` workflow's `build-packages` job, not full system configurations.
+2. **Self-Hosted Builds** - The `build-and-cache.yml` workflow builds all x86_64-linux NixOS and Home configurations plus flake packages on `ursa`, then pushes their closures to Cachix.
 
-3. **Local Builds** - Full system builds happen on your local machines where disk space is not constrained.
+3. **Local Builds** - Use `just build-host` or `just build-home` for immediate local validation without switching.
 
 ## Self-Hosted Runner (ursa)
 
