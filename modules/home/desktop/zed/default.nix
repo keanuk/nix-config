@@ -220,6 +220,7 @@
             };
             antigravity-acp = {
               type = "registry";
+              env.SSL_CERT_FILE = "${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt";
             };
             codex-acp = {
               type = "registry";
