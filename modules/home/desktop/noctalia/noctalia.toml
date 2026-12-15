@@ -4,21 +4,21 @@ enable_sounds = true
 [backdrop]
 blur_intensity = 0.5
 enabled = true
-tint_intensity = 0.29999999999999999
+tint_intensity = 0.3
 
 [bar]
 order = [ "default" ]
 
     [bar.default]
     auto_hide = false
-    background_opacity = 0.80000000000000004
+    background_opacity = 0.8
     border = "outline_variant"
     border_width = 0.0
     capsule = false
     capsule_fill = "surface_container"
     capsule_opacity = 1.0
     capsule_radius = 8.0
-    capsule_thickness = 0.76000000000000001
+    capsule_thickness = 0.76
     center = [ "workspaces" ]
     contact_shadow = false
     enabled = true
@@ -26,7 +26,6 @@ order = [ "default" ]
         "privacy",
         "tray",
         "wallhaven",
-        "current",
         "clipboard",
         "input_volume",
         "output_volume",
@@ -68,16 +67,16 @@ active_monitor_only = false
 active_opacity = 1.0
 active_scale = 1.0
 auto_hide = false
-background_opacity = 0.80000000000000004
+background_opacity = 0.8
 cross_axis_padding = 8
 enabled = true
 icon_size = 48
-inactive_opacity = 0.84999999999999998
-inactive_scale = 0.84999999999999998
+inactive_opacity = 0.85
+inactive_scale = 0.85
 item_spacing = 6
 launcher_position = "start"
 magnification = true
-magnification_scale = 1.3500000000000001
+magnification_scale = 1.35
 main_axis_padding = 16
 margin_edge = 8
 margin_ends = 0
@@ -142,7 +141,7 @@ allow_empty_password = false
 blur_intensity = 0.5
 blurred_desktop = true
 enabled = true
-tint_intensity = 0.29999999999999999
+tint_intensity = 0.3
 wallpaper = ""
 
 [lockscreen_widgets]
@@ -321,8 +320,12 @@ umbriel_overview_type_to_launch_enabled = true
     save_to_file = true
 
     [shell.shadow]
-    alpha = 0.55000000000000004
+    alpha = 0.55
     direction = "down"
+
+    [shell.window_switcher]
+    colorize_icons = true
+    mru = true
 
 [theme]
 builtin = "Catppuccin"
@@ -345,7 +348,6 @@ wallpaper_scheme = "vibrant"
         "hyprland",
         "kcolorscheme",
         "kitty",
-        "luciole",
         "niri",
         "qt",
         "scroll",
@@ -356,7 +358,6 @@ wallpaper_scheme = "vibrant"
         "antigravity",
         "claude-code",
         "codex",
-        "hermes",
         "opencode",
         "pi-agent",
         "pear-desktop",
@@ -370,7 +371,6 @@ wallpaper_scheme = "vibrant"
         "blender",
         "darktable",
         "gimp",
-        "gnome-text-editor",
         "inkscape",
         "libreoffice",
         "micro",
@@ -385,18 +385,18 @@ wallpaper_scheme = "vibrant"
         "fastfetch",
         "obs",
         "thunderbird",
+        "zellij",
         "cosmic",
+        "gruvbox-plus-icons",
         "hyprtoolkit",
         "papirus-icons",
         "bat",
-        "eza",
         "fzf",
         "konsole",
         "lazygit",
         "starship",
         "tmux",
-        "yazi",
-        "zellij"
+        "yazi"
     ]
 
 [wallpaper]
