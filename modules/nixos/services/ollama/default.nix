@@ -30,10 +30,8 @@
     ollama-medium = _: {
       services.ollama.loadModels = [
         "deepseek-r1:latest" # 7B/8B distilled
-        "gemma3n:latest" # 4B/8B edge/laptop
+        "gemma3n:latest" # e2B/e4B edge/laptop
         "gemma4:latest" # 12B dense
-        "gpt-oss:latest" # 8B
-        "magistral:latest" # 8B
         "mistral:latest" # 7B
       ];
     };
@@ -45,8 +43,10 @@
         "deepseek-r1:32b" # 32B distilled reasoning model
         "devstral-small-2:latest" # 24B software engineering model
         "gemma4:31b" # 31B dense reasoning model
+        "gpt-oss:20b" # 20B
+        "magistral:latest" # 24B
         "mistral-small3.2:latest" # 24B reasoning model
-        "qwen3.6:latest" # 27B/35B dense/MoE general model
+        "qwen3.8:latest" # 27B dense/MoE general model
         "qwen3-coder-next:latest" # 30B code model
       ];
     };
