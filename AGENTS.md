@@ -51,7 +51,7 @@ modules/
 │                                    #   nixarr-py-jellyfin-hash, rtw88,
 │                                    #   transmission-apparmor-lock
 ├── darwin/                          # flake.modules.darwin.<role>
-│   ├── base.nix, packages.nix
+│   ├── base.nix, packages.nix, comin.nix
 │   ├── homebrew.nix
 │   └── users/keanu.nix
 ├── home/                            # flake.modules.homeManager.<role>
@@ -111,7 +111,8 @@ Multiple files writing `flake.modules.nixos.base = X` are merged via deferredMod
 Currently:
 - `base` auto-includes: `nix-settings`, `system-packages`, `sops`, `apparmor`, `tailscale`, `fuse`, `nh`, `nix-ld`.
 - `server` auto-includes: `authelia`, `cloudflared`, `cockpit`, `comin`, `forgejo`, `dashy`, `home-assistant`, `immich`, `nextcloud`, `nixarr`, `ollama`, `openssh`, `openvscode-server`, `open-webui`, `smartd`, `virtualization`, `vscode-server`.
-- `pc` and `laptop` auto-include: `smartd`, `openssh`, `virtualization`.
+- `pc` and `laptop` auto-include: `comin-desktop`, `smartd`, `openssh`, `virtualization`.
+- `darwin.base` auto-includes: `packages`, `comin`.
 - `vps` auto-includes: `openssh`.
 - `desktop` auto-includes: `evolution`, `gamescope`, `steam`, `geoclue2`, `udev`.
 - `lanzaboote` auto-includes: `fwupd-signed-efi` (fix; makes capsule updates work under Secure Boot).

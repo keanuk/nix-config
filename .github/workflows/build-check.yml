@@ -5,6 +5,14 @@ on:
   push:
     branches:
       - main
+  workflow_dispatch:
+
+concurrency:
+  group: build-check-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
 
 jobs:
   # Check that the flake evaluates without building
@@ -82,3 +90,20 @@ jobs:
           echo "Evaluating ${{ matrix.host }}..."
           nix eval .#darwinConfigurations.${{ matrix.host }}.system.drvPath
           echo "✓ ${{ matrix.host }} configuration evaluates successfully"
+
+  promote-darwin:
+    name: Promote deployed/darwin
+    runs-on: ubuntu-latest
+    needs: [eval-darwin]
+    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Fast-forward deployed/darwin branch
+        run: |
+          git push --force origin "HEAD:refs/heads/deployed/darwin"
