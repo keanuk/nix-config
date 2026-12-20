@@ -1,7 +1,7 @@
 {
   description = "Keanu's Nix Configuration - Multi-platform NixOS, nix-darwin, and home-manager (dendritic)";
 
-  # Note: For VPS hosts (bucaccio, emilyvansant, love-alaya), use deploy-rs to build remotely
+  # Note: For VPS hosts (bucaccio, emilyvansant), use deploy-rs to build remotely
   # and deploy pre-built closures. Do NOT run nixos-rebuild on the VPS itself.
   #
   # Usage: nix run .#deploy-rs -- .#bucaccio

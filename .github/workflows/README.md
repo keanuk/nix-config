@@ -55,12 +55,12 @@ A self-hosted GitHub Actions runner is configured on `ursa` (the AMD home server
 - **`main`** — Tracked directly by `ursa` (`server` role, `operation = "switch"`) so the build host stays self-healing and cannot deadlock on its own CI runner.
 - **`deployed/nixos`** — Fast-forwarded by `build-and-cache.yml` after all NixOS builds succeed on `ursa`. Tracked by `pc` and `laptop` hosts (`comin-desktop`, `operation = "boot"` + desktop notifications) so they pull pre-built closures from Harmonia/Cachix instead of building locally.
 - **`deployed/darwin`** — Fast-forwarded by `build-check.yml` after `eval-darwin` succeeds on `macos-latest`. Tracked by `salacia` (`darwin.comin`, `operation = "switch"`).
-- **VPS hosts (`bucaccio`, `emilyvansant`, `love-alaya`)** — Deployed automatically by `deploy-vps` in `build-and-cache.yml` from `ursa` using `deploy-rs` over SSH as the dedicated `nix-deploy` user, authenticated with `sops.secrets.vps-deploy-key` kept local to `ursa`.
+- **VPS hosts (`bucaccio`, `emilyvansant`)** — Deployed automatically by `deploy-vps` in `build-and-cache.yml` from `ursa` using `deploy-rs` over SSH as the dedicated `nix-deploy` user, authenticated with `sops.secrets.vps-deploy-key` kept local to `ursa`.
 
 - **Workflow:** `build-and-cache.yml`
 - **Labels:** `self-hosted`, `nixos`, `x86_64-linux`
 - **What it builds:**
-  - All x86_64-linux NixOS configs (beehive, earth, hyperion, luna, miranda, phoebe, tethys, titan, ursa, bucaccio, emilyvansant, love-alaya)
+  - All x86_64-linux NixOS configs (beehive, earth, hyperion, luna, miranda, phoebe, tethys, titan, ursa, bucaccio, emilyvansant)
   - All x86_64-linux Home configs
   - All flake packages
 

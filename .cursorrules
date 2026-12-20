@@ -11,7 +11,7 @@ This is a multi-platform Nix configuration managing NixOS, nix-darwin, and home-
 - `nixos/` — NixOS system configurations
   - `_mixins/` — Reusable NixOS modules: `base/`, `desktop/`, `fixes/`, `programs/`, `services/`, `user/`, `virtualization/`
   - `<hostname>/` — Per-host configs: beehive, earth, hyperion, mars, miranda, phoebe, tethys, titan
-  - `vps/` — VPS hosts: bucaccio, emilyvansant, love-alaya
+  - `vps/` — VPS hosts: bucaccio, emilyvansant
 - `darwin/` — nix-darwin (macOS) configurations
   - `_mixins/` — Reusable Darwin modules: `base/`, `desktop/`, `fixes/`, `services/`, `user/`
   - `<hostname>/` — Per-host configs: salacia
@@ -74,7 +74,6 @@ This is a multi-platform Nix configuration managing NixOS, nix-darwin, and home-
 | salacia | Darwin | aarch64 | Desktop (Mac Mini 2024) | — |
 | bucaccio | NixOS VPS | x86_64 | Static website (Hetzner) | stable |
 | emilyvansant | NixOS VPS | x86_64 | Static website (Hetzner) | stable |
-| love-alaya | NixOS VPS | x86_64 | Static website (Hetzner) | stable |
 
 ## Coding Conventions
 

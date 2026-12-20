@@ -140,7 +140,7 @@ darwin-rebuild switch --flake .#hostname
 home-manager switch --flake .#username@hostname
 ```
 
-For the VPS hosts (`bucaccio`, `emilyvansant`, and `love-alaya`), use `just deploy <hostname>` instead of running `nixos-rebuild` locally.
+For the VPS hosts (`bucaccio` and `emilyvansant`), use `just deploy <hostname>` instead of running `nixos-rebuild` locally.
 
 ## 📁 Repository Structure
 

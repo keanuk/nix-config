@@ -35,7 +35,6 @@ jobs:
           - earth
           - emilyvansant
           - hyperion
-          - love-alaya
           - luna
           - miranda
           - phoebe
@@ -92,7 +91,6 @@ jobs:
           - kimmy@hyperion
           - keanu@bucaccio
           - keanu@emilyvansant
-          - keanu@love-alaya
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -179,7 +177,6 @@ jobs:
         host:
           - bucaccio
           - emilyvansant
-          - love-alaya
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4

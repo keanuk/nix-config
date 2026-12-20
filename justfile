@@ -110,7 +110,6 @@ deploy-all:
     @echo "Deploy 󰒍 Deploying all VPS hosts"
     nix run .#deploy-rs -- .#bucaccio
     nix run .#deploy-rs -- .#emilyvansant
-    nix run .#deploy-rs -- .#love-alaya
 
 # Push current host's system closure to Cachix
 cachix-push-host hostname=current_hostname:

@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-This is a multi-platform Nix configuration managing NixOS, nix-darwin, and home-manager across 14 devices (desktops, laptops, servers, VPS instances, and WSL). It uses the **dendritic pattern** with [flake-parts](https://flake.parts): every `.nix` file under `modules/` is a top-level flake-parts module, auto-imported via [`import-tree`](https://github.com/vic/import-tree). Files starting with `_` are skipped by `import-tree` and are imported by path where needed.
+This is a multi-platform Nix configuration managing NixOS, nix-darwin, and home-manager across 13 devices (desktops, laptops, servers, VPS instances, and WSL). It uses the **dendritic pattern** with [flake-parts](https://flake.parts): every `.nix` file under `modules/` is a top-level flake-parts module, auto-imported via [`import-tree`](https://github.com/vic/import-tree). Files starting with `_` are skipped by `import-tree` and are imported by path where needed.
 
 ## Repository Structure
 
@@ -174,7 +174,6 @@ Roles that *don't* auto-opt-in (host imports them explicitly): the desktop envir
 | salacia | Darwin | aarch64 | Desktop (Mac Mini 2024) | unstable |
 | bucaccio | NixOS VPS | x86_64 | Static website (Hetzner) | stable |
 | emilyvansant | NixOS VPS | x86_64 | Static website (Hetzner) | stable |
-| love-alaya | NixOS VPS | x86_64 | Static website (Hetzner) | stable |
 
 ## Coding Conventions
 
