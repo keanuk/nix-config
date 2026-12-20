@@ -242,7 +242,7 @@
               repeat = false;
             };
             "XF86Launch2" = {
-              action = "spawn noctalia msg panel-toggle launcher";
+              action = "overview-toggle spread";
               repeat = false;
             };
 
