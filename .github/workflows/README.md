@@ -14,7 +14,7 @@ This directory contains the CI/CD workflows for this NixOS configuration reposit
 
 - **`build-check.yml`** - Evaluates all NixOS and Darwin configurations to ensure they are valid, and promotes `deployed/darwin` on `main` pushes once Darwin evaluation passes
   - **Note:** Only evaluates configurations, does not build them (see limitations below)
-- **`build-and-cache.yml`** - Builds all x86_64-linux NixOS and Home configurations on the self-hosted ursa runner, pins GC roots for Harmonia, pushes closures to Cachix, and promotes `deployed/nixos` once all NixOS builds succeed
+- **`build-and-cache.yml`** - Builds all x86_64-linux NixOS and Home configurations on the self-hosted ursa runner, pins GC roots for Harmonia, pushes closures to Cachix, deploys VPS hosts via `deploy-rs`, and promotes `deployed/nixos` once all NixOS builds succeed
 
 ### Maintenance
 
@@ -55,6 +55,7 @@ A self-hosted GitHub Actions runner is configured on `ursa` (the AMD home server
 - **`main`** — Tracked directly by `ursa` (`server` role, `operation = "switch"`) so the build host stays self-healing and cannot deadlock on its own CI runner.
 - **`deployed/nixos`** — Fast-forwarded by `build-and-cache.yml` after all NixOS builds succeed on `ursa`. Tracked by `pc` and `laptop` hosts (`comin-desktop`, `operation = "boot"` + desktop notifications) so they pull pre-built closures from Harmonia/Cachix instead of building locally.
 - **`deployed/darwin`** — Fast-forwarded by `build-check.yml` after `eval-darwin` succeeds on `macos-latest`. Tracked by `salacia` (`darwin.comin`, `operation = "switch"`).
+- **VPS hosts (`bucaccio`, `emilyvansant`, `love-alaya`)** — Deployed automatically by `deploy-vps` in `build-and-cache.yml` from `ursa` using `deploy-rs` over SSH as the dedicated `nix-deploy` user, authenticated with `sops.secrets.vps-deploy-key` kept local to `ursa`.
 
 - **Workflow:** `build-and-cache.yml`
 - **Labels:** `self-hosted`, `nixos`, `x86_64-linux`

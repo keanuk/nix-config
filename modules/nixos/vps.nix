@@ -1,6 +1,6 @@
 _: {
   flake.modules.nixos.vps =
-    { lib, ... }:
+    { lib, pkgs, ... }:
     {
       swapDevices = [
         {
@@ -36,10 +36,24 @@ _: {
       };
 
       security = {
-        # Required by deploy-rs (sshUser = "keanu", user = "root") for
-        # non-interactive activation. CI deploy keys must use the unprivileged
-        # staticWebsite.deployAuthorizedKeys user, never keanu.
+        # Required by deploy-rs (sshUser = "keanu" / "nix-deploy", user = "root")
+        # for non-interactive activation. Per-site CI keys must use the
+        # unprivileged staticWebsite.deployUser ("deploy"), never keanu or nix-deploy.
         sudo-rs.wheelNeedsPassword = false;
+      };
+
+      # Dedicated automated deploy-rs user used by the self-hosted runner on
+      # ursa. Kept separate from both `keanu` (human admin) and `deploy`
+      # (unprivileged staticWebsite sync user) so the VPS deploy key only grants
+      # access to VPS hosts and can be rotated/revoked independently.
+      users.users.nix-deploy = {
+        isNormalUser = true;
+        description = "Automated deploy-rs user for ursa CI";
+        shell = pkgs.bashInteractive;
+        extraGroups = [ "wheel" ];
+        openssh.authorizedKeys.keys = [
+          "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDUxU691U59tsl9JX4PNY6GbTJPXI3c9hnggfj6Tr/ls ursa-vps-deploy"
+        ];
       };
 
       systemd = {

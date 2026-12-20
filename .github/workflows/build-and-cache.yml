@@ -167,10 +167,50 @@ jobs:
         run: |
           git push --force origin "HEAD:refs/heads/deployed/nixos"
 
+  deploy-vps:
+    name: Deploy VPS ${{ matrix.host }}
+    runs-on: [self-hosted, nixos, x86_64-linux]
+    needs: [build-nixos]
+    if: github.ref == 'refs/heads/main'
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        host:
+          - bucaccio
+          - emilyvansant
+          - love-alaya
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Deploy VPS with deploy-rs
+        run: |
+          export PATH="/run/current-system/sw/bin:/nix/var/nix/profiles/default/bin:/bin:$PATH"
+          KEY_FILE="${VPS_DEPLOY_KEY_FILE:-/run/secrets/vps-deploy-key}"
+          if [ ! -r "$KEY_FILE" ]; then
+            echo "Error: VPS deploy key not readable at $KEY_FILE" >&2
+            echo "Ensure vps-deploy-key is present in secrets/sops/secrets.yaml and ursa has switched." >&2
+            exit 1
+          fi
+
+          SSH_DIR="/var/lib/github-runner/nix-config/.ssh"
+          mkdir -p "$SSH_DIR"
+          chmod 700 "$SSH_DIR"
+          KNOWN_HOSTS="$SSH_DIR/known_hosts"
+
+          echo "Deploying VPS host: ${{ matrix.host }}"
+          nix run .#deploy-rs -- \
+            --skip-checks \
+            --no-progress \
+            --ssh-user nix-deploy \
+            --ssh-opts="-i $KEY_FILE -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=accept-new -o UserKnownHostsFile=$KNOWN_HOSTS" \
+            ".#${{ matrix.host }}"
+
   gc:
     name: Garbage Collect
     runs-on: [self-hosted, nixos, x86_64-linux]
-    needs: [build-nixos, build-home, build-packages]
+    needs: [build-nixos, build-home, build-packages, deploy-vps]
     if: always()
     steps:
       - name: Garbage collect

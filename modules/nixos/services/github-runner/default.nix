@@ -38,6 +38,12 @@
           ];
           description = "Extra labels to assign to this runner.";
         };
+
+        vpsDeployKeyFile = lib.mkOption {
+          type = lib.types.nullOr lib.types.path;
+          default = null;
+          description = "Optional path to an SSH private key used by CI workflows to run deploy-rs against VPS hosts.";
+        };
       };
 
       config = lib.mkIf cfg.enable {
@@ -65,6 +71,10 @@
           wantedBy = [ "multi-user.target" ];
           after = [ "network-online.target" ];
           requires = [ "network-online.target" ];
+
+          environment = lib.optionalAttrs (cfg.vpsDeployKeyFile != null) {
+            VPS_DEPLOY_KEY_FILE = toString cfg.vpsDeployKeyFile;
+          };
 
           serviceConfig = {
             Type = "simple";
@@ -143,6 +153,7 @@
             pkgs.nix
             pkgs.cachix
             pkgs.git
+            pkgs.openssh
             pkgs.gnutar
             pkgs.gzip
             pkgs.curl
