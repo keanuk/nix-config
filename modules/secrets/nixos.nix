@@ -36,7 +36,7 @@ in
       # GitHub's 60 req/hr anonymous limit during `nix flake update` / nh / etc.
       # Per-user nix.conf is writable and not determinate-managed, unlike
       # /etc/nix/nix.custom.conf (a read-only store symlink).
-      system.activationScripts.nix-github-access-token =
+      system.activationScripts.nix-github-access-token = lib.mkIf (config.sops.secrets ? github-token) (
         let
           owner = config.users.users.keanu;
         in
@@ -67,13 +67,14 @@ in
               mv "$tmp" "$confFile"
             fi
           fi
-        '';
+        ''
+      );
 
       # Surface OLLAMA_API_KEY into keanu's systemd-user environment.d so
       # GUI-launched apps (Zed's ollama integration is the consumer here; it
       # reads OLLAMA_API_KEY from env per the Zed docs) inherit it without
       # needing an interactive shell.
-      system.activationScripts.ollama-api-key-env =
+      system.activationScripts.ollama-api-key-env = lib.mkIf (config.sops.secrets ? ollama_api_key) (
         let
           owner = config.users.users.keanu;
         in
@@ -103,7 +104,8 @@ in
               mv "$tmp" "$envDir/ollama-api-key.conf"
             fi
           fi
-        '';
+        ''
+      );
     };
 
   flake.modules.nixos.base = config.flake.modules.nixos.sops;

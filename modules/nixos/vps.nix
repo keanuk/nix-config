@@ -35,6 +35,11 @@ _: {
         };
       };
 
+      # Public VPSes do not need any secrets from the shared secrets.yaml
+      # (SSH is key-only and sudo is passwordless), so keep them out of
+      # .sops.yaml and skip sops secret installation completely.
+      sops.secrets = lib.mkForce { };
+
       security = {
         # Required by deploy-rs (sshUser = "keanu" / "nix-deploy", user = "root")
         # for non-interactive activation. Per-site CI keys must use the

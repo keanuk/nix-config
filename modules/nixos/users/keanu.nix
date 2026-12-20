@@ -2,6 +2,7 @@
   flake.modules.nixos.keanu =
     {
       pkgs,
+      lib,
       config,
       ...
     }:
@@ -19,7 +20,9 @@
           "dialout"
         ];
         shell = pkgs.fish;
-        hashedPasswordFile = config.sops.secrets.user-keanu-password.path;
+        hashedPasswordFile = lib.mkIf (
+          config.sops.secrets ? user-keanu-password
+        ) config.sops.secrets.user-keanu-password.path;
         openssh.authorizedKeys.keys = [
           "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIICP+F1NN7ilYQdrDouylmVIJK3szsurUSl/ZtTWB2rE keanu@beehive"
           "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILLEUWoP0i8HXYazjxNslNw0LBHemER7XTZOEhZIoVuC keanu@mars"
