@@ -18,7 +18,7 @@ This directory contains the CI/CD workflows for this NixOS configuration reposit
 
 ### Maintenance
 
-- **`update-flake.yml`** - Automatically updates `flake.lock` every 2 days via `DeterminateSystems/update-flake-lock` and auto-merges when evaluation checks pass
+- **`update-flake.yml`** - Automatically updates `flake.lock` daily via `DeterminateSystems/update-flake-lock` and auto-merges when evaluation checks pass
 - **`link-check.yml`** - Checks for broken links in Markdown and Nix files (weekly)
 - **`release.yml`** - Creates GitHub releases when tags are pushed
 
@@ -54,7 +54,7 @@ A self-hosted GitHub Actions runner is configured on `ursa` (the AMD home server
 
 - **`main`** — Tracked directly by `ursa` (`server` role, `operation = "switch"`) so the build host stays self-healing and cannot deadlock on its own CI runner.
 - **`deployed/nixos`** — Fast-forwarded by `build-and-cache.yml` after all NixOS builds succeed on `ursa`. Tracked by `pc` and `laptop` hosts (`comin-desktop`, `operation = "boot"` + desktop notifications) so they pull pre-built closures from Harmonia/Cachix instead of building locally.
-- **`deployed/darwin`** — Fast-forwarded by `build-check.yml` after `eval-darwin` succeeds on `macos-latest`. Tracked by `salacia` (`darwin.comin`, `operation = "switch"`).
+- **`deployed/darwin`** — Fast-forwarded by `build-check.yml` after `eval-darwin` succeeds. Tracked by `salacia` (`darwin.comin`, `operation = "switch"`).
 - **VPS hosts (`bucaccio`, `emilyvansant`)** — Deployed automatically by `deploy-vps` in `build-and-cache.yml` from `ursa` using `deploy-rs` over SSH as the dedicated `nix-deploy` user, authenticated with `sops.secrets.vps-deploy-key` kept local to `ursa`.
 
 - **Workflow:** `build-and-cache.yml`

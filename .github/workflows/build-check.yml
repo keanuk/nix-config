@@ -69,7 +69,10 @@ jobs:
           echo "✓ ${{ matrix.host }} configuration evaluates successfully"
 
   eval-darwin:
-    runs-on: macos-latest
+    # Nix evaluation (.drvPath) is platform-independent; running on ubuntu-latest
+    # avoids GitHub's macOS arm64 runner capacity queues while validating the
+    # exact same Darwin derivation.
+    runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
