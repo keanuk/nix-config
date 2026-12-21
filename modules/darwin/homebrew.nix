@@ -78,7 +78,6 @@
         casks = casksWithAppdir ++ [
           "alacritty"
           "audacity"
-          "balenaetcher"
           "battle-net"
           "calibre"
           "chromium"
@@ -89,6 +88,7 @@
           "ea"
           "ente-auth"
           "epic-games"
+          "etcher"
           "firefox"
           "firefox@developer-edition"
           "gimp"
