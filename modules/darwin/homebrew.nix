@@ -24,6 +24,7 @@
         "ollama-app"
         "opencode-desktop"
         "orion"
+        "pear-devs/pear/pear-desktop"
         "pocket-casts"
         "proton-drive"
         "zed"
@@ -127,7 +128,6 @@
           "visual-studio-code"
           "visual-studio-code@insiders"
           "vlc"
-          "pear-devs/pear/pear-desktop"
 
           # Games
           "0-ad"
