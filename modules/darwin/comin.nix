@@ -25,6 +25,8 @@
       {
         imports = [ inputs.comin.darwinModules.comin ];
 
+        nixpkgs.overlays = [ inputs.comin.overlays.default ];
+
         services.comin = {
           enable = true;
           buildRetryTimer = 300;

@@ -9,6 +9,8 @@ in
     comin = _: {
       imports = [ inputs.comin.nixosModules.comin ];
 
+      nixpkgs.overlays = [ inputs.comin.overlays.default ];
+
       services.comin = {
         enable = true;
         remotes = [
@@ -29,6 +31,8 @@ in
     # `operation = "boot"` so they activate cleanly on next reboot.
     comin-desktop = _: {
       imports = [ inputs.comin.nixosModules.comin ];
+
+      nixpkgs.overlays = [ inputs.comin.overlays.default ];
 
       services.comin = {
         enable = true;
